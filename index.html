@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAVORA — Discover. Cook. Enjoy. | Premium Recipes</title>
+<meta name="description" content="SAVORA — a premium recipe discovery platform. Explore delicious recipes, discover new flavours, and bring something special to your table.">
+<meta name="theme-color" content="#3d4a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf6ef;--cream-2:#f5efe3;--beige:#ede4d3;--beige-2:#e8dcc7;
+  --olive:#3d4a2e;--olive-2:#4a5837;--olive-3:#2d3822;
+  --olive-soft:rgba(61,74,46,.08);
+  --terracotta:#c76a3f;--terracotta-hi:#d97a4e;--terracotta-soft:rgba(199,106,63,.12);
+  --ink:#2a2825;--ink-2:#544f47;--stone:#8a8278;
+  --line:rgba(42,40,37,.1);--line-hi:rgba(42,40,37,.2);
+  --gold:#d4a14a;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.25,.1,.25,1);
+  --t:.45s var(--ease);--t-fast:.25s var(--ease);
+  --r:4px;--r-md:10px;--r-lg:20px;
+  --shadow-sm:0 4px 14px rgba(61,74,46,.08);
+  --shadow:0 14px 40px rgba(61,74,46,.14);
+  --shadow-lg:0 28px 70px rgba(61,74,46,.22);
+  --nav-h:76px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px)}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit}
+::selection{background:var(--terracotta);color:var(--cream)}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px;border-radius:2px}
+.skip-link{position:absolute;top:-100px;left:16px;z-index:9999;background:var(--olive);color:var(--cream);padding:.75rem 1.25rem;border-radius:var(--r-md);font-weight:500;font-size:.85rem;transition:top var(--t-fast)}
+.skip-link:focus{top:16px}
+.container{max-width:1320px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.section{padding:clamp(4.5rem,9vw,7rem) 0}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.1}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--sans);font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);margin-bottom:1rem}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--terracotta)}
+.eyebrow.center::after{content:'';width:24px;height:1px;background:var(--terracotta)}
+.section-title{font-size:clamp(2.2rem,5vw,3.8rem);color:var(--ink);margin-bottom:.9rem;font-weight:300;line-height:1.05}
+.section-title em{font-style:italic;color:var(--terracotta);font-weight:300}
+.section-lead{color:var(--ink-2);font-size:1rem;max-width:560px;line-height:1.75;font-weight:300}
+.section-head{max-width:680px;margin-bottom:clamp(2rem,4vw,3rem)}
+.section-head.center{margin-inline:auto;text-align:center}
+.section-head.center .section-lead{margin-inline:auto}
+
+/* Announcement */
+.announce{background:var(--olive);color:var(--cream);text-align:center;padding:.55rem 1rem;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:400;position:relative;z-index:1001}
+.announce span{display:inline-block}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background var(--t),backdrop-filter var(--t),border-color var(--t),padding var(--t),box-shadow var(--t);border-bottom:1px solid transparent;padding:1rem 0}
+.nav.scrolled{background:rgba(250,246,239,.94);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom-color:var(--line);padding:.7rem 0;box-shadow:0 6px 24px rgba(61,74,46,.06)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:var(--serif);font-size:1.75rem;font-weight:500;letter-spacing:.06em;color:var(--olive);display:flex;align-items:baseline;gap:.15rem;line-height:1}
+.logo-dot{color:var(--terracotta);font-size:1.8rem;line-height:0}
+.logo small{font-size:.55rem;letter-spacing:.28em;font-family:var(--sans);font-weight:400;color:var(--stone);margin-left:.4rem;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:.15rem}
+.nav-links a{font-size:.82rem;font-weight:400;letter-spacing:.04em;color:var(--ink-2);padding:.55rem .95rem;border-radius:var(--r);transition:color var(--t-fast);position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:0;height:1px;background:var(--terracotta);transition:width var(--t-fast)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:60%}
+.nav-actions{display:flex;align-items:center;gap:.25rem}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);position:relative;transition:background var(--t-fast),color var(--t-fast)}
+.icon-btn:hover{background:var(--olive-soft);color:var(--olive)}
+.icon-btn svg{width:18px;height:18px;stroke-width:1.7}
+.badge{position:absolute;top:3px;right:3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--terracotta);color:var(--cream);font-size:.58rem;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--cream)}
+.nav-toggle{width:40px;height:40px;display:none;place-items:center;color:var(--ink);border-radius:50%;transition:background var(--t-fast)}
+.nav-toggle:hover{background:var(--olive-soft)}
+.nav-toggle span{display:block;width:20px;height:1.5px;background:currentColor;margin:3.5px 0;transition:transform var(--t-fast),opacity var(--t-fast)}
+
+/* Mobile drawer */
+.mobile-drawer{position:fixed;inset:0;z-index:1100;pointer-events:none}
+.mobile-drawer.open{pointer-events:auto}
+.mobile-backdrop{position:absolute;inset:0;background:rgba(42,40,37,.6);opacity:0;transition:opacity var(--t)}
+.mobile-drawer.open .mobile-backdrop{opacity:1}
+.mobile-panel{position:absolute;top:0;right:0;bottom:0;width:360px;max-width:100vw;background:var(--cream);padding:1.5rem;transform:translateX(100%);transition:transform var(--t);display:flex;flex-direction:column;overflow-y:auto}
+.mobile-drawer.open .mobile-panel{transform:translateX(0)}
+.mobile-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.25rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.mobile-head .logo{font-size:1.4rem}
+.mobile-close{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;color:var(--ink)}
+.mobile-links{display:flex;flex-direction:column;flex:1}
+.mobile-links a{font-family:var(--serif);font-size:1.4rem;padding:.85rem 0;border-bottom:1px solid var(--line);color:var(--ink);transition:padding-left var(--t-fast),color var(--t-fast)}
+.mobile-links a:hover{padding-left:.5rem;color:var(--terracotta)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.95rem 1.9rem;border-radius:var(--r);font-family:var(--sans);font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;transition:all var(--t);border:1px solid transparent;white-space:nowrap;cursor:pointer}
+.btn svg{width:14px;height:14px}
+.btn-primary{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+.btn-primary:hover{background:var(--olive-2);border-color:var(--olive-2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(61,74,46,.25)}
+.btn-terra{background:var(--terracotta);color:var(--cream);border-color:var(--terracotta)}
+.btn-terra:hover{background:var(--terracotta-hi);border-color:var(--terracotta-hi);transform:translateY(-2px);box-shadow:0 12px 30px rgba(199,106,63,.3)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line-hi)}
+.btn-outline:hover{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+.btn-ghost{background:rgba(250,246,239,.15);color:var(--cream);border-color:rgba(250,246,239,.4);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:var(--cream);color:var(--olive);border-color:var(--cream)}
+
+/* Hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;padding:calc(var(--nav-h) + 4rem) 0 5rem;overflow:hidden;isolation:isolate;background:var(--cream-2)}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:3.5rem;align-items:center;width:100%;position:relative;z-index:2}
+.hero-copy>*+*{margin-top:1.25rem}
+.hero-title{font-family:var(--serif);font-size:clamp(3rem,7.5vw,6rem);font-weight:300;line-height:.92;letter-spacing:-.02em;color:var(--ink)}
+.hero-title em{font-style:italic;color:var(--terracotta);font-weight:300}
+.hero-sub{font-size:1.05rem;color:var(--ink-2);max-width:480px;line-height:1.75;font-weight:300}
+.hero-cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
+.hero-meta{display:flex;gap:2.25rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero-meta strong{font-family:var(--serif);font-size:1.75rem;color:var(--olive);display:block;line-height:1;margin-bottom:.3rem;font-weight:500}
+.hero-meta span{font-size:.7rem;color:var(--stone);letter-spacing:.1em;text-transform:uppercase}
+.hero-visual{position:relative;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);transform:rotate(2deg);transition:transform var(--t)}
+.hero-visual:hover{transform:rotate(0)}
+.hero-visual img{width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;bottom:-1.5rem;right:-1rem;background:var(--cream);border-radius:var(--r-lg);padding:1.1rem 1.25rem;display:flex;align-items:center;gap:.85rem;box-shadow:var(--shadow);z-index:3}
+.hero-badge-icon{width:42px;height:42px;border-radius:50%;background:var(--terracotta-soft);color:var(--terracotta);display:grid;place-items:center;flex-shrink:0}
+.hero-badge-icon svg{width:20px;height:20px;stroke-width:1.6}
+.hero-badge strong{display:block;font-size:.82rem;font-weight:500;color:var(--ink);font-family:var(--sans);line-height:1.2}
+.hero-badge span{font-size:.7rem;color:var(--stone)}
+.hero-blob{position:absolute;top:-15%;left:-15%;width:55%;height:65%;background:radial-gradient(circle,rgba(199,106,63,.14),transparent 60%);pointer-events:none;z-index:0}
+
+/* Categories */
+.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.category-card{position:relative;aspect-ratio:4/5;border-radius:var(--r-md);overflow:hidden;cursor:pointer;isolation:isolate}
+.category-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.category-card:hover img{transform:scale(1.07)}
+.category-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,40,37,0) 35%,rgba(42,40,37,.85) 100%);z-index:1;transition:background var(--t)}
+.category-card:hover::after{background:linear-gradient(180deg,rgba(42,40,37,0) 20%,rgba(42,40,37,.9) 100%)}
+.cat-content{position:absolute;left:0;right:0;bottom:0;padding:1.5rem;z-index:2;color:var(--cream)}
+.cat-content h3{font-family:var(--serif);font-size:1.55rem;font-weight:400;margin-bottom:.2rem;color:var(--cream);line-height:1.1}
+.cat-content span{font-size:.72rem;color:rgba(250,246,239,.8);letter-spacing:.05em}
+.cat-arrow{position:absolute;top:1rem;right:1rem;width:34px;height:34px;border-radius:50%;background:rgba(250,246,239,.15);backdrop-filter:blur(8px);color:var(--cream);display:grid;place-items:center;z-index:2;transition:all var(--t)}
+.category-card:hover .cat-arrow{background:var(--terracotta)}
+.cat-arrow svg{width:14px;height:14px}
+
+/* Recipe filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--line)}
+.filter-chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.filter-chip{padding:.5rem 1.1rem;border-radius:999px;background:transparent;border:1px solid var(--line-hi);color:var(--ink-2);font-size:.75rem;font-weight:500;transition:all var(--t-fast);cursor:pointer}
+.filter-chip:hover{border-color:var(--olive);color:var(--olive)}
+.filter-chip.active{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+.filter-right{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--stone);pointer-events:none}
+.search-input{padding:.6rem .9rem .6rem 2.35rem;border:1px solid var(--line-hi);border-radius:var(--r);font-size:.8rem;width:220px;background:var(--cream);color:var(--ink);outline:none;transition:border-color var(--t-fast)}
+.search-input:focus{border-color:var(--olive)}
+.sort-select{padding:.6rem 2.2rem .6rem .9rem;border:1px solid var(--line-hi);border-radius:var(--r);font-size:.8rem;background:var(--cream) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%233d4a2e' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat right .8rem center;appearance:none;cursor:pointer;color:var(--ink)}
+
+/* Recipe card */
+.recipes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem 1.5rem}
+.recipe-card{background:var(--cream);border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);transition:all var(--t);display:flex;flex-direction:column;cursor:pointer;position:relative}
+.recipe-card:hover{transform:translateY(-6px);border-color:rgba(61,74,46,.2);box-shadow:var(--shadow)}
+.recipe-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--beige)}
+.recipe-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.recipe-card:hover .recipe-img img{transform:scale(1.06)}
+.recipe-diff{position:absolute;top:.9rem;left:.9rem;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);color:var(--olive);padding:.28rem .7rem;border-radius:var(--r);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.save-btn{position:absolute;top:.9rem;right:.9rem;width:34px;height:34px;border-radius:50%;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);color:var(--ink);display:grid;place-items:center;z-index:2;transition:all var(--t-fast)}
+.save-btn:hover{background:var(--cream);transform:scale(1.08)}
+.save-btn.active{background:var(--terracotta);color:var(--cream)}
+.save-btn svg{width:15px;height:15px;stroke-width:1.8}
+.recipe-body{padding:1.35rem;flex:1;display:flex;flex-direction:column;gap:.4rem}
+.recipe-cat{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--terracotta);font-weight:600}
+.recipe-title{font-family:var(--serif);font-size:1.25rem;color:var(--ink);line-height:1.25;font-weight:500}
+.recipe-desc{font-size:.8rem;color:var(--stone);line-height:1.55;flex:1;margin-bottom:.35rem}
+.recipe-meta{display:flex;gap:1rem;font-size:.72rem;color:var(--ink-2);margin-top:.15rem;flex-wrap:wrap}
+.recipe-meta span{display:inline-flex;align-items:center;gap:.3rem}
+.recipe-meta svg{width:12px;height:12px;color:var(--terracotta)}
+.recipe-foot{display:flex;justify-content:space-between;align-items:center;padding-top:.85rem;margin-top:.35rem;border-top:1px solid var(--line)}
+.recipe-rating{display:flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--gold)}
+.recipe-rating span{color:var(--stone);margin-left:.25rem;font-size:.72rem}
+.view-btn{font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--olive);display:inline-flex;align-items:center;gap:.3rem;transition:gap var(--t-fast)}
+.recipe-card:hover .view-btn{gap:.55rem;color:var(--terracotta)}
+
+/* Popular */
+.popular{background:var(--cream-2)}
+.popular-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.25rem}
+.popular-large{grid-row:span 2;position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:auto;cursor:pointer;min-height:520px}
+.popular-large img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .8s var(--ease)}
+.popular-large:hover img{transform:scale(1.04)}
+.popular-large::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,40,37,0) 40%,rgba(42,40,37,.92) 100%);z-index:1}
+.popular-large-content{position:absolute;left:0;right:0;bottom:0;padding:2rem;z-index:2;color:var(--cream)}
+.popular-tag{display:inline-block;padding:.3rem .75rem;background:var(--terracotta);color:var(--cream);border-radius:var(--r);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;margin-bottom:.85rem}
+.popular-large-content h3{font-family:var(--serif);font-size:clamp(1.6rem,2.5vw,2.4rem);color:var(--cream);font-weight:400;line-height:1.1;margin-bottom:.5rem}
+.popular-large-content p{color:rgba(250,246,239,.85);font-size:.88rem;margin-bottom:1rem;line-height:1.55;max-width:420px}
+.popular-meta{display:flex;gap:1.25rem;font-size:.75rem;color:rgba(250,246,239,.8);flex-wrap:wrap}
+.popular-meta span{display:inline-flex;align-items:center;gap:.35rem}
+.popular-meta svg{width:13px;height:13px}
+.popular-small{background:var(--cream);border-radius:var(--r-md);overflow:hidden;display:flex;gap:1rem;padding:.85rem;border:1px solid var(--line);cursor:pointer;transition:all var(--t-fast);align-items:center}
+.popular-small:hover{border-color:rgba(61,74,46,.2);box-shadow:var(--shadow-sm);transform:translateY(-2px)}
+.popular-small img{width:90px;height:90px;object-fit:cover;border-radius:var(--r);flex-shrink:0}
+.popular-small-info{flex:1;min-width:0}
+.popular-small-info h4{font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:500;line-height:1.2;margin-bottom:.2rem}
+.popular-small-info .cat-lbl{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta);font-weight:600;margin-bottom:.25rem;display:block}
+.popular-small-meta{display:flex;gap:.75rem;font-size:.68rem;color:var(--stone);flex-wrap:wrap}
+.popular-small-meta span{display:inline-flex;align-items:center;gap:.25rem}
+.popular-small-meta svg{width:11px;height:11px;color:var(--terracotta)}
+
+/* Seasonal */
+.seasonal{position:relative;padding:clamp(5rem,10vw,8rem) 0;overflow:hidden;isolation:isolate;color:var(--cream)}
+.seasonal-bg{position:absolute;inset:0;z-index:-1}
+.seasonal-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.seasonal-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(45,56,34,.85) 0%,rgba(45,56,34,.6) 50%,rgba(45,56,34,.4) 100%)}
+.seasonal-content{max-width:620px;position:relative;z-index:2}
+.seasonal-content .eyebrow{color:var(--cream);opacity:.9}
+.seasonal-content .eyebrow::before{background:var(--cream);opacity:.9}
+.seasonal-content h2{font-family:var(--serif);font-size:clamp(2.4rem,5.5vw,4.5rem);font-weight:300;line-height:.95;color:var(--cream);margin-bottom:1.25rem}
+.seasonal-content h2 em{font-style:italic;color:#f0d5a8;font-weight:300}
+.seasonal-content p{color:rgba(250,246,239,.85);font-size:1rem;line-height:1.75;margin-bottom:2rem;max-width:520px}
+
+/* Why */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.why-card{padding:2.25rem 1.75rem;background:var(--cream);border-radius:var(--r-md);border:1px solid var(--line);text-align:center;transition:all var(--t)}
+.why-card:hover{border-color:rgba(199,106,63,.3);transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.why-icon{width:60px;height:60px;border-radius:50%;background:var(--terracotta-soft);color:var(--terracotta);display:grid;place-items:center;margin:0 auto 1.25rem;transition:all var(--t)}
+.why-card:hover .why-icon{background:var(--terracotta);color:var(--cream)}
+.why-icon svg{width:26px;height:26px;stroke-width:1.5}
+.why-card h4{font-family:var(--serif);font-size:1.2rem;color:var(--ink);margin-bottom:.4rem;font-weight:500}
+.why-card p{font-size:.82rem;color:var(--stone);line-height:1.6}
+
+/* Newsletter */
+.newsletter{background:var(--olive);color:var(--cream);padding:clamp(4rem,8vw,6rem) 0;position:relative;overflow:hidden}
+.newsletter::before{content:'';position:absolute;top:-20%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(199,106,63,.2),transparent 60%);pointer-events:none}
+.newsletter-inner{max-width:640px;margin-inline:auto;text-align:center;position:relative;z-index:2}
+.newsletter h2{font-family:var(--serif);font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:var(--cream);margin-bottom:.9rem;line-height:1.1}
+.newsletter h2 em{font-style:italic;color:#f0d5a8;font-weight:300}
+.newsletter p{color:rgba(250,246,239,.8);font-size:.95rem;margin-bottom:2rem;max-width:520px;margin-inline:auto;line-height:1.7}
+.nl-form{display:flex;gap:.5rem;max-width:480px;margin-inline:auto;flex-wrap:wrap}
+.nl-form input{flex:1;min-width:200px;padding:.95rem 1.25rem;border-radius:var(--r);border:1px solid rgba(250,246,239,.25);background:rgba(250,246,239,.08);color:var(--cream);font-size:.88rem;outline:none;transition:border-color var(--t-fast)}
+.nl-form input::placeholder{color:rgba(250,246,239,.5)}
+.nl-form input:focus{border-color:var(--cream)}
+.nl-form button{padding:.95rem 1.5rem;border-radius:var(--r);background:var(--terracotta);color:var(--cream);font-weight:500;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;transition:all var(--t-fast);cursor:pointer}
+.nl-form button:hover{background:var(--terracotta-hi);transform:translateY(-2px)}
+.nl-msg{margin-top:.9rem;font-size:.82rem;min-height:1.2em}
+.nl-msg.error{color:#ffb3a3}
+.nl-msg.success{color:#d4e3c1}
+.nl-note{font-size:.7rem;color:rgba(250,246,239,.55);margin-top:1.25rem;font-style:italic}
+
+/* Footer */
+.footer{background:var(--olive-3);color:rgba(250,246,239,.72);padding:clamp(4rem,8vw,6rem) 0 2rem}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(250,246,239,.1)}
+.footer-brand .logo{font-size:1.9rem;color:var(--cream);margin-bottom:1rem}
+.footer-brand p{color:rgba(250,246,239,.6);font-size:.85rem;line-height:1.8;max-width:320px;margin-bottom:1.5rem;font-weight:300}
+.socials{display:flex;gap:.5rem}
+.socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(250,246,239,.2);color:rgba(250,246,239,.8);display:grid;place-items:center;transition:all var(--t-fast)}
+.socials a:hover{background:var(--terracotta);border-color:var(--terracotta);color:var(--cream)}
+.socials svg{width:14px;height:14px}
+.footer-col h5{font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin-bottom:1.25rem;font-weight:600}
+.footer-col li{margin-bottom:.55rem;font-size:.82rem;color:rgba(250,246,239,.55);font-weight:300}
+.footer-col a{color:rgba(250,246,239,.55);transition:color var(--t-fast)}
+.footer-col a:hover{color:var(--cream)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:2rem;font-size:.72rem;color:rgba(250,246,239,.5)}
+.footer-bottom a{color:rgba(250,246,239,.7)}
+
+/* Recipe detail overlay */
+.detail-overlay{position:fixed;inset:0;z-index:1700;background:rgba(42,40,37,.88);backdrop-filter:blur(10px);display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity var(--t);overflow-y:auto}
+.detail-overlay.open{opacity:1;pointer-events:auto}
+.detail-modal{background:var(--cream);border-radius:var(--r-lg);max-width:1100px;width:100%;max-height:94vh;overflow-y:auto;position:relative;box-shadow:var(--shadow-lg)}
+.detail-close{position:absolute;top:1rem;right:1rem;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);display:grid;place-items:center;font-size:1.15rem;color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.15);cursor:pointer}
+.detail-close:hover{background:var(--terracotta);color:var(--cream)}
+.detail-hero{position:relative;aspect-ratio:21/9;overflow:hidden;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.detail-hero img{width:100%;height:100%;object-fit:cover}
+.detail-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(42,40,37,.8) 100%)}
+.detail-hero-content{position:absolute;left:0;right:0;bottom:0;padding:2rem 2.5rem;z-index:2;color:var(--cream)}
+.detail-hero-content .cat-lbl{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:#f0d5a8;font-weight:600;margin-bottom:.5rem;display:block}
+.detail-hero-content h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,3rem);color:var(--cream);font-weight:400;line-height:1.1;margin-bottom:.5rem}
+.detail-hero-content p{color:rgba(250,246,239,.85);font-size:.92rem;max-width:640px;line-height:1.6}
+.detail-body{padding:2.5rem}
+.detail-meta{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;padding:1.5rem;background:var(--cream-2);border-radius:var(--r-md);margin-bottom:2rem}
+.detail-meta div{text-align:center}
+.detail-meta strong{font-family:var(--serif);font-size:1.15rem;color:var(--olive);display:block;margin-bottom:.15rem;font-weight:500}
+.detail-meta span{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+.detail-cols{display:grid;grid-template-columns:1fr 1.5fr;gap:2.5rem}
+.detail-section-title{font-family:var(--serif);font-size:1.4rem;color:var(--ink);margin-bottom:1rem;font-weight:500}
+.servings-ctrl{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;padding:.75rem 1rem;background:var(--cream-2);border-radius:var(--r);font-size:.82rem}
+.servings-ctrl button{width:28px;height:28px;border-radius:50%;background:var(--cream);color:var(--olive);border:1px solid var(--line-hi);font-size:.9rem;cursor:pointer;transition:all var(--t-fast)}
+.servings-ctrl button:hover{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+.servings-ctrl strong{font-family:var(--serif);color:var(--ink);font-size:1.05rem;min-width:26px;text-align:center}
+.ingredient-list{display:flex;flex-direction:column;gap:.5rem}
+.ingredient-item{display:flex;align-items:center;gap:.75rem;padding:.65rem .85rem;background:var(--cream-2);border-radius:var(--r);cursor:pointer;transition:all var(--t-fast);user-select:none}
+.ingredient-item:hover{background:var(--beige)}
+.ingredient-item.checked{opacity:.5;text-decoration:line-through}
+.ingredient-check{width:18px;height:18px;border:1.5px solid var(--line-hi);border-radius:4px;display:grid;place-items:center;flex-shrink:0;transition:all var(--t-fast);background:var(--cream)}
+.ingredient-item.checked .ingredient-check{background:var(--olive);border-color:var(--olive);color:var(--cream)}
+.ingredient-check svg{width:11px;height:11px;opacity:0;transition:opacity var(--t-fast)}
+.ingredient-item.checked .ingredient-check svg{opacity:1}
+.ingredient-name{flex:1;font-size:.85rem;color:var(--ink)}
+.ingredient-qty{font-size:.78rem;color:var(--stone);font-weight:500}
+.steps-list{display:flex;flex-direction:column;gap:1.25rem}
+.step-item{display:grid;grid-template-columns:44px 1fr;gap:1rem}
+.step-num{width:44px;height:44px;border-radius:50%;background:var(--olive);color:var(--cream);display:grid;place-items:center;font-family:var(--serif);font-size:1.1rem;flex-shrink:0}
+.step-text{font-size:.9rem;line-height:1.75;color:var(--ink-2);padding-top:.6rem}
+.nutrition-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-top:1.25rem}
+.nutrition-item{background:var(--cream-2);padding:.85rem;border-radius:var(--r);text-align:center}
+.nutrition-item strong{font-family:var(--serif);font-size:1.1rem;color:var(--olive);display:block;font-weight:500}
+.nutrition-item span{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
+.detail-actions{display:flex;gap:.65rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);flex-wrap:wrap}
+.detail-actions .btn{flex:1;min-width:140px;justify-content:center}
+
+/* Toast */
+.toast{position:fixed;bottom:2rem;left:50%;z-index:3000;transform:translate(-50%,200%);background:var(--olive);color:var(--cream);padding:.85rem 1.5rem;border-radius:var(--r);font-size:.82rem;font-weight:500;box-shadow:var(--shadow);transition:transform var(--t);max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* Back to top */
+.back-top{position:fixed;bottom:2rem;right:2rem;z-index:900;width:44px;height:44px;border-radius:50%;background:var(--olive);color:var(--cream);display:grid;place-items:center;opacity:0;pointer-events:none;transition:all var(--t);box-shadow:var(--shadow);cursor:pointer}
+.back-top.visible{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--terracotta);transform:translateY(-3px)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-stagger>*{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal-stagger.in>*{opacity:1;transform:translateY(0)}
+.reveal-stagger.in>*:nth-child(1){transition-delay:.05s}
+.reveal-stagger.in>*:nth-child(2){transition-delay:.1s}
+.reveal-stagger.in>*:nth-child(3){transition-delay:.15s}
+.reveal-stagger.in>*:nth-child(4){transition-delay:.2s}
+.reveal-stagger.in>*:nth-child(5){transition-delay:.25s}
+.reveal-stagger.in>*:nth-child(6){transition-delay:.3s}
+.reveal-stagger.in>*:nth-child(7){transition-delay:.35s}
+.reveal-stagger.in>*:nth-child(8){transition-delay:.4s}
+
+.empty-state{grid-column:1/-1;text-align:center;padding:4rem 1rem;color:var(--stone);font-family:var(--serif);font-size:1.2rem;font-style:italic}
+
+/* Search input in nav */
+.nav-search{position:fixed;top:0;left:0;right:0;z-index:1050;background:var(--cream);padding:1.5rem 0;border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform var(--t);box-shadow:var(--shadow)}
+.nav-search.open{transform:translateY(0)}
+.nav-search-inner{display:flex;align-items:center;gap:1rem}
+.nav-search-input{flex:1;font-family:var(--serif);font-size:1.5rem;padding:.5rem 0;border:none;background:transparent;color:var(--ink);outline:none;border-bottom:2px solid var(--line-hi)}
+.nav-search-input:focus{border-bottom-color:var(--olive)}
+.nav-search-close{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;color:var(--ink)}
+.nav-search-close:hover{background:var(--olive-soft)}
+
+/* Responsive */
+@media (max-width:1200px){
+  .hero-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .recipes-grid{grid-template-columns:repeat(3,1fr)}
+  .popular-grid{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:992px){
+  .nav-links{display:none}
+  .nav-toggle{display:grid}
+  .hero{min-height:auto;padding:calc(var(--nav-h) + 2rem) 0 3rem}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:420px;margin-inline:auto;aspect-ratio:1}
+  .categories-grid{grid-template-columns:repeat(2,1fr)}
+  .recipes-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .popular-grid{grid-template-columns:1fr}
+  .popular-large{grid-row:auto;min-height:340px;aspect-ratio:16/9}
+  .detail-cols{grid-template-columns:1fr;gap:2rem}
+  .detail-meta{grid-template-columns:repeat(3,1fr)}
+  .nutrition-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .section{padding:3.5rem 0}
+  .hero-title{font-size:clamp(2.4rem,8vw,3.5rem)}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .hero-visual{max-width:340px}
+  .hero-badge{right:-.5rem;bottom:-1rem;padding:.85rem 1rem}
+  .categories-grid{grid-template-columns:repeat(2,1fr);gap:.85rem}
+  .recipes-grid{grid-template-columns:1fr;gap:1.25rem}
+  .why-grid{grid-template-columns:1fr;gap:.85rem}
+  .footer-grid{grid-template-columns:1fr}
+  .filter-bar{flex-direction:column;align-items:stretch}
+  .filter-right{width:100%;flex-direction:column}
+  .search-input{width:100%}
+  .nav-search-input{font-size:1.2rem}
+  .detail-body{padding:1.5rem}
+  .detail-hero-content{padding:1.5rem}
+  .detail-meta{grid-template-columns:repeat(2,1fr);padding:1rem;gap:.75rem}
+  .detail-actions .btn{width:100%;flex:none}
+  .back-top{right:1rem;bottom:1rem}
+  .nl-form input{width:100%}
+  .nl-form button{width:100%}
+  .popular-large-content{padding:1.5rem}
+  .popular-small{flex-direction:column;text-align:center}
+  .popular-small img{width:100%;height:180px}
+  .popular-small-meta{justify-content:center}
+}
+@media (max-width:480px){
+  .hero-title{font-size:clamp(2rem,10vw,2.8rem)}
+  .hero-meta{gap:1.5rem}
+  .hero-meta strong{font-size:1.4rem}
+  .hero-badge{position:static;margin-top:1rem}
+  .categories-grid{grid-template-columns:1fr}
+  .category-card{aspect-ratio:16/10}
+  .section-title{font-size:clamp(1.9rem,7vw,2.6rem)}
+  .filter-chip{padding:.45rem .85rem;font-size:.7rem}
+  .step-item{grid-template-columns:36px 1fr;gap:.75rem}
+  .step-num{width:36px;height:36px;font-size:1rem}
+  .detail-meta{grid-template-columns:1fr 1fr}
+}
+@media (max-width:360px){
+  .hero-title{font-size:1.85rem}
+  .recipes-grid{gap:1rem}
+  .why-card{padding:1.5rem 1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .reveal,.reveal-stagger>*{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<div class="announce"><span>Fresh Ideas · Delicious Moments</span></div>
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="container nav-row">
+    <a href="#home" class="logo">SAVORA<span class="logo-dot">.</span><small>Recipes</small></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#categories">Categories</a>
+      <a href="#popular">Popular</a>
+      <a href="#about">About</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search recipes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+      <button class="icon-btn" id="savedBtn" aria-label="Saved recipes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="badge" id="savedBadge" hidden>0</span></button>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <div class="mobile-panel">
+    <div class="mobile-head">
+      <span class="logo">SAVORA<span class="logo-dot">.</span></span>
+      <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+    </div>
+    <div class="mobile-links">
+      <a href="#home">Home</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#categories">Categories</a>
+      <a href="#popular">Popular</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</div>
+
+<!-- Search overlay -->
+<div class="nav-search" id="navSearch">
+  <div class="container nav-search-inner">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;color:var(--olive);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" class="nav-search-input" id="navSearchInput" placeholder="Search recipes…" aria-label="Search recipes">
+    <button class="nav-search-close" id="navSearchClose" aria-label="Close search">✕</button>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero-blob"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy reveal-stagger">
+        <span class="eyebrow">Premium recipe collection</span>
+        <h1 class="hero-title">Cook something<br><em>extraordinary.</em></h1>
+        <p class="hero-sub">Explore delicious recipes, discover new flavours, and bring something special to your table.</p>
+        <div class="hero-cta">
+          <a href="#recipes" class="btn btn-primary">Explore Recipes</a>
+          <a href="#categories" class="btn btn-outline">Discover Categories</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>500+</strong><span>Curated recipes</span></div>
+          <div><strong>4.9</strong><span>Average rating</span></div>
+          <div><strong>50K+</strong><span>Home cooks</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <img src="./image/1.avif" alt="Beautifully plated seasonal salad" fetchpriority="high">
+        <div class="hero-badge">
+          <div class="hero-badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg></div>
+          <div><strong>Recipe of the week</strong><span>Roasted Harvest Bowl</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section id="categories" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Browse by category</span>
+      <h2 class="section-title">What are you <em>craving?</em></h2>
+      <p class="section-lead">From quick breakfasts to elaborate dinners — find exactly what fits your moment.</p>
+    </div>
+    <div class="categories-grid reveal-stagger" id="categoriesGrid"></div>
+  </div>
+</section>
+
+<!-- Recipes -->
+<section id="recipes" class="section" style="background:var(--cream-2)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Featured recipes</span>
+      <h2 class="section-title">Made for <em>your table.</em></h2>
+      <p class="section-lead">Handpicked recipes with detailed instructions and tested results.</p>
+    </div>
+    <div class="filter-bar reveal">
+      <div class="filter-chips" id="filterChips">
+        <button class="filter-chip active" data-filter="all">All Recipes</button>
+        <button class="filter-chip" data-filter="breakfast">Breakfast</button>
+        <button class="filter-chip" data-filter="lunch">Lunch</button>
+        <button class="filter-chip" data-filter="dinner">Dinner</button>
+        <button class="filter-chip" data-filter="desserts">Desserts</button>
+        <button class="filter-chip" data-filter="healthy">Healthy</button>
+        <button class="filter-chip" data-filter="vegetarian">Vegetarian</button>
+      </div>
+      <div class="filter-right">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search recipes…" aria-label="Search recipes">
+        </div>
+        <select class="sort-select" id="sortSelect" aria-label="Sort recipes">
+          <option value="featured">Featured</option>
+          <option value="rating">Top Rated</option>
+          <option value="time">Quickest</option>
+          <option value="name">A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="recipes-grid reveal-stagger" id="recipesGrid"></div>
+  </div>
+</section>
+
+<!-- Popular -->
+<section id="popular" class="section popular">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Trending now</span>
+      <h2 class="section-title">Popular this <em>week.</em></h2>
+      <p class="section-lead">The recipes our community is cooking, saving, and sharing most right now.</p>
+    </div>
+    <div class="popular-grid reveal" id="popularGrid"></div>
+  </div>
+</section>
+
+<!-- Seasonal -->
+<section class="seasonal">
+  <div class="seasonal-bg">
+    <img src="./image//5.avif" alt="Fresh seasonal ingredients on a table" loading="lazy">
+  </div>
+  <div class="container">
+    <div class="seasonal-content reveal">
+      <span class="eyebrow">Seasonal special</span>
+      <h2>Fresh season.<br><em>Fresh flavours.</em></h2>
+      <p>Celebrate what's in season with recipes built around peak produce — bright, vibrant, and full of flavour.</p>
+      <a href="#recipes" class="btn btn-ghost">Discover More</a>
+    </div>
+  </div>
+</section>
+
+<!-- Why SAVORA -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow center">Why SAVORA</span>
+      <h2 class="section-title">Built for <em>home cooks.</em></h2>
+    </div>
+    <div class="why-grid reveal-stagger">
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg></div>
+        <h4>Easy-to-Follow Recipes</h4>
+        <p>Clear, tested steps designed for every skill level — no guesswork, just great results.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+        <h4>Carefully Selected Ingredients</h4>
+        <p>Only recipes with accessible, real-world ingredients make the cut.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h4>Recipes for Every Lifestyle</h4>
+        <p>Vegetarian, healthy, quick, indulgent — there's a recipe for every moment.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg></div>
+        <h4>Inspiration for Every Meal</h4>
+        <p>New recipes added every week — never run out of ideas again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <span class="eyebrow center" style="color:var(--cream)">Newsletter</span>
+      <h2>Make every meal <em>special.</em></h2>
+      <p>Get delicious recipes and cooking inspiration delivered to your inbox.</p>
+      <form class="nl-form" id="nlForm" novalidate>
+        <input type="email" id="nlEmail" placeholder="Enter your email address" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="nl-msg" id="nlMsg" aria-live="polite"></div>
+      <p class="nl-note">Demo only — no subscription is sent to a real mailing list.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">SAVORA<span class="logo-dot">.</span><small style="color:var(--terracotta)">Recipes</small></div>
+        <p>A premium recipe discovery platform for people who love to cook. Discover. Cook. Enjoy.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram" onclick="event.preventDefault();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="Pinterest" onclick="event.preventDefault();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8.5 15c1 1.5 2.5 2.5 4 2.5 2.5 0 4-1.8 4-4.5 0-3-2-5-5-5-2.8 0-5 2-5 4.5 0 1 .3 2 1 2.7"/><path d="M10 12c0-1 1-2 2-2s2 1 2 2-1 2-2 2-2-1-2-2z"/></svg></a>
+          <a href="#" aria-label="Facebook" onclick="event.preventDefault();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#recipes">Recipes</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#popular">Popular</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="#recipes">Breakfast</a></li>
+          <li><a href="#recipes">Lunch</a></li>
+          <li><a href="#recipes">Dinner</a></li>
+          <li><a href="#recipes">Desserts</a></li>
+          <li><a href="#recipes">Healthy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#" onclick="event.preventDefault();">Our Story</a></li>
+          <li><a href="#" onclick="event.preventDefault();">Contact</a></li>
+          <li><a href="#" onclick="event.preventDefault();">Privacy</a></li>
+          <li><a href="#" onclick="event.preventDefault();">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SAVORA. All rights reserved.</span>
+      <span>Discover. Cook. Enjoy.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Recipe Detail Overlay -->
+<div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-label="Recipe details">
+  <div class="detail-modal" id="detailModal"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+/* ============================================================
+   SAVORA — Vanilla JavaScript
+   ============================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* ---------- Data ---------- */
+const CATEGORIES = [
+  {id:'breakfast', name:'Breakfast', count:48, img:'./image/2.avif'},
+  {id:'lunch', name:'Lunch', count:62, img:'./image/1.avif'},
+  {id:'dinner', name:'Dinner', count:84, img:'./image/3.avif'},
+  {id:'desserts', name:'Desserts', count:36, img:'./image/4.avif'},
+  {id:'healthy', name:'Healthy Food', count:52, img:'./image/5.avif'},
+  {id:'snacks', name:'Snacks', count:28, img:'./image/6.avif'},
+  {id:'drinks', name:'Drinks', count:24, img:'./image/7.avif'},
+  {id:'vegetarian', name:'Vegetarian', count:44, img:'./image/8.avif'}
+];
+
+const RECIPES = [
+  {
+    id:'r1', title:'Roasted Harvest Bowl', cat:'healthy', catLabel:'Healthy',
+    rating:4.9, reviews:284, prep:15, cook:25, difficulty:'Easy',
+    img:'./image/5.avif',
+    desc:'A nourishing bowl of roasted seasonal vegetables, quinoa, and a bright tahini dressing.',
+    servings:2,
+    ingredients:[
+      {name:'Quinoa, rinsed', qty:1, unit:'cup'},
+      {name:'Sweet potato, cubed', qty:1, unit:'large'},
+      {name:'Chickpeas, drained', qty:1, unit:'can'},
+      {name:'Kale, chopped', qty:2, unit:'cups'},
+      {name:'Tahini', qty:3, unit:'tbsp'},
+      {name:'Lemon, juiced', qty:1, unit:''},
+      {name:'Olive oil', qty:2, unit:'tbsp'}
+    ],
+    steps:[
+      'Preheat oven to 220°C (425°F). Toss sweet potato and chickpeas with olive oil, salt, and pepper on a baking sheet.',
+      'Roast for 20–25 minutes until sweet potato is tender and chickpeas are crisp.',
+      'Meanwhile, cook quinoa according to package instructions and set aside.',
+      'Whisk tahini with lemon juice, 3 tbsp water, and a pinch of salt until smooth.',
+      'Assemble bowls: quinoa, kale, roasted vegetables, and a generous drizzle of tahini dressing.',
+      'Serve immediately, garnished with sesame seeds and fresh herbs.'
+    ],
+    nutrition:{cal:485,protein:18,carbs:56,fat:22}
+  },
+  {
+    id:'r2', title:'Creamy Mushroom Risotto', cat:'dinner', catLabel:'Dinner',
+    rating:4.8, reviews:412, prep:10, cook:30, difficulty:'Medium',
+    img:'./image/9.avif',
+    desc:'Rich, creamy risotto with wild mushrooms, white wine, and parmesan.',
+    servings:4,
+    ingredients:[
+      {name:'Arborio rice', qty:1.5, unit:'cups'},
+      {name:'Mixed mushrooms, sliced', qty:400, unit:'g'},
+      {name:'Vegetable stock, warm', qty:5, unit:'cups'},
+      {name:'Dry white wine', qty:.5, unit:'cup'},
+      {name:'Onion, finely diced', qty:1, unit:'small'},
+      {name:'Parmesan, grated', qty:.5, unit:'cup'},
+      {name:'Butter', qty:3, unit:'tbsp'}
+    ],
+    steps:[
+      'Sauté mushrooms in 1 tbsp butter over high heat until golden. Set aside.',
+      'In the same pan, sauté onion in remaining butter until translucent.',
+      'Add rice and toast for 1 minute, stirring constantly.',
+      'Pour in wine and stir until absorbed.',
+      'Add warm stock one ladle at a time, stirring frequently until absorbed. Continue until rice is creamy and al dente (~20 minutes).',
+      'Fold in mushrooms, parmesan, and a final knob of butter. Rest 2 minutes before serving.'
+    ],
+    nutrition:{cal:520,protein:16,carbs:68,fat:18}
+  },
+  {
+    id:'r3', title:'Fluffy Blueberry Pancakes', cat:'breakfast', catLabel:'Breakfast',
+    rating:4.9, reviews:956, prep:10, cook:15, difficulty:'Easy',
+    img:'./image/10.avif',
+    desc:'Light, fluffy pancakes studded with fresh blueberries and topped with maple syrup.',
+    servings:4,
+    ingredients:[
+      {name:'All-purpose flour', qty:2, unit:'cups'},
+      {name:'Baking powder', qty:2, unit:'tsp'},
+      {name:'Sugar', qty:2, unit:'tbsp'},
+      {name:'Milk', qty:1.25, unit:'cups'},
+      {name:'Egg', qty:1, unit:'large'},
+      {name:'Melted butter', qty:3, unit:'tbsp'},
+      {name:'Blueberries', qty:1, unit:'cup'}
+    ],
+    steps:[
+      'Whisk together flour, baking powder, sugar, and a pinch of salt.',
+      'In a separate bowl, whisk milk, egg, and melted butter.',
+      'Pour wet ingredients into dry and stir until just combined — lumps are fine.',
+      'Fold in blueberries gently.',
+      'Heat a non-stick pan over medium heat and grease lightly.',
+      'Pour ¼ cup batter per pancake and cook until bubbles form. Flip and cook 1–2 minutes more.',
+      'Serve warm with maple syrup and extra blueberries.'
+    ],
+    nutrition:{cal:390,protein:11,carbs:58,fat:13}
+  },
+  {
+    id:'r4', title:'Grilled Lemon Chicken', cat:'dinner', catLabel:'Dinner',
+    rating:4.7, reviews:312, prep:15, cook:20, difficulty:'Easy',
+    img:'./image/11.avif',
+    desc:'Juicy grilled chicken marinated in lemon, garlic, and herbs.',
+    servings:4,
+    ingredients:[
+      {name:'Chicken breasts', qty:4, unit:''},
+      {name:'Lemon, juiced', qty:2, unit:''},
+      {name:'Garlic, minced', qty:3, unit:'cloves'},
+      {name:'Olive oil', qty:3, unit:'tbsp'},
+      {name:'Fresh oregano', qty:2, unit:'tbsp'},
+      {name:'Salt & pepper', qty:1, unit:'to taste'}
+    ],
+    steps:[
+      'Whisk lemon juice, garlic, olive oil, oregano, salt, and pepper.',
+      'Marinate chicken for at least 30 minutes (up to 4 hours).',
+      'Preheat grill or grill pan to medium-high.',
+      'Grill chicken 6–7 minutes per side until cooked through.',
+      'Rest 5 minutes before slicing. Serve with lemon wedges.'
+    ],
+    nutrition:{cal:340,protein:42,carbs:4,fat:16}
+  },
+  {
+    id:'r5', title:'Chocolate Lava Cake', cat:'desserts', catLabel:'Desserts',
+    rating:5.0, reviews:687, prep:15, cook:12, difficulty:'Medium',
+    img:'./image/12.avif',
+    desc:'Warm chocolate cakes with a molten center — the ultimate dinner party dessert.',
+    servings:2,
+    ingredients:[
+      {name:'Dark chocolate', qty:120, unit:'g'},
+      {name:'Butter', qty:120, unit:'g'},
+      {name:'Eggs', qty:2, unit:''},
+      {name:'Sugar', qty:.33, unit:'cup'},
+      {name:'Flour', qty:.25, unit:'cup'},
+      {name:'Vanilla extract', qty:1, unit:'tsp'}
+    ],
+    steps:[
+      'Preheat oven to 220°C (425°F). Butter and flour two ramekins.',
+      'Melt chocolate and butter together over low heat.',
+      'Whisk eggs and sugar until pale and thick, then fold in chocolate mixture.',
+      'Fold in flour and vanilla.',
+      'Divide batter between ramekins and bake 10–12 minutes until edges are set but center is soft.',
+      'Rest 1 minute, invert onto plates, and serve immediately with ice cream.'
+    ],
+    nutrition:{cal:620,protein:8,carbs:52,fat:44}
+  },
+  {
+    id:'r6', title:'Thai Green Curry', cat:'dinner', catLabel:'Dinner',
+    rating:4.8, reviews:234, prep:15, cook:25, difficulty:'Medium',
+    img:'./image/13.avif',
+    desc:'Fragrant Thai green curry with chicken, vegetables, and coconut milk.',
+    servings:4,
+    ingredients:[
+      {name:'Chicken thighs, sliced', qty:500, unit:'g'},
+      {name:'Green curry paste', qty:3, unit:'tbsp'},
+      {name:'Coconut milk', qty:400, unit:'ml'},
+      {name:'Bell peppers, sliced', qty:2, unit:''},
+      {name:'Thai basil', qty:.5, unit:'cup'},
+      {name:'Fish sauce', qty:2, unit:'tbsp'}
+    ],
+    steps:[
+      'Fry curry paste in a splash of coconut cream over medium heat until fragrant.',
+      'Add chicken and cook until browned.',
+      'Pour in remaining coconut milk and bring to a simmer.',
+      'Add bell peppers and cook 10 minutes until chicken is tender.',
+      'Season with fish sauce. Stir in Thai basil.',
+      'Serve over jasmine rice.'
+    ],
+    nutrition:{cal:480,protein:32,carbs:22,fat:28}
+  },
+  {
+    id:'r7', title:'Mediterranean Quinoa Salad', cat:'lunch', catLabel:'Lunch',
+    rating:4.7, reviews:189, prep:15, cook:15, difficulty:'Easy',
+    img:'./image/8.avif',
+    desc:'Bright quinoa salad with cucumber, cherry tomato, feta, and lemon.',
+    servings:4,
+    ingredients:[
+      {name:'Quinoa, cooked', qty:2, unit:'cups'},
+      {name:'Cherry tomatoes', qty:1.5, unit:'cups'},
+      {name:'Cucumber, diced', qty:1, unit:''},
+      {name:'Feta, crumbled', qty:.75, unit:'cup'},
+      {name:'Kalamata olives', qty:.5, unit:'cup'},
+      {name:'Lemon vinaigrette', qty:.25, unit:'cup'}
+    ],
+    steps:[
+      'Combine all ingredients in a large bowl.',
+      'Toss gently with vinaigrette.',
+      'Chill 20 minutes before serving for best flavor.',
+      'Garnish with fresh oregano.'
+    ],
+    nutrition:{cal:310,protein:11,carbs:38,fat:13}
+  },
+  {
+    id:'r8', title:'Avocado Toast Deluxe', cat:'breakfast', catLabel:'Breakfast',
+    rating:4.6, reviews:521, prep:5, cook:3, difficulty:'Easy',
+    img:'./image/14.avif',
+    desc:'Smashed avocado on sourdough with poached egg, chili flakes, and microgreens.',
+    servings:2,
+    ingredients:[
+      {name:'Sourdough bread', qty:2, unit:'slices'},
+      {name:'Avocado', qty:1, unit:'large'},
+      {name:'Eggs', qty:2, unit:''},
+      {name:'Lemon juice', qty:1, unit:'tsp'},
+      {name:'Chili flakes', qty:1, unit:'pinch'},
+      {name:'Microgreens', qty:1, unit:'handful'}
+    ],
+    steps:[
+      'Toast sourdough until golden and crisp.',
+      'Mash avocado with lemon juice, salt, and pepper.',
+      'Poach eggs for 3 minutes in gently simmering water.',
+      'Spread avocado on toast, top with poached egg.',
+      'Finish with chili flakes, olive oil, and microgreens.'
+    ],
+    nutrition:{cal:410,protein:15,carbs:32,fat:26}
+  },
+  {
+    id:'r9', title:'Herb Roasted Salmon', cat:'healthy', catLabel:'Healthy',
+    rating:4.9, reviews:445, prep:10, cook:18, difficulty:'Easy',
+    img:'./image/15.avif',
+    desc:'Flaky salmon roasted with lemon, dill, and garlic.',
+    servings:2,
+    ingredients:[
+      {name:'Salmon fillets', qty:2, unit:''},
+      {name:'Lemon, sliced', qty:1, unit:''},
+      {name:'Fresh dill', qty:2, unit:'tbsp'},
+      {name:'Garlic, minced', qty:2, unit:'cloves'},
+      {name:'Olive oil', qty:2, unit:'tbsp'}
+    ],
+    steps:[
+      'Preheat oven to 200°C (400°F).',
+      'Place salmon on a lined baking sheet.',
+      'Drizzle with olive oil, garlic, dill, salt, and pepper.',
+      'Top with lemon slices.',
+      'Roast 15–18 minutes until salmon flakes easily with a fork.'
+    ],
+    nutrition:{cal:380,protein:38,carbs:3,fat:24}
+  }
+];
+
+const CARD_KEY_SAVED = 'savora_saved_v1';
+let savedRecipes = JSON.parse(localStorage.getItem(CARD_KEY_SAVED) || '[]');
+let filterCat = 'all';
+let searchTerm = '';
+let sortBy = 'featured';
+
+const save = () => localStorage.setItem(CARD_KEY_SAVED, JSON.stringify(savedRecipes));
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ---------- Categories ---------- */
+function renderCategories() {
+  $('#categoriesGrid').innerHTML = CATEGORIES.map(c => `
+    <article class="category-card" data-cat="${c.id}" tabindex="0">
+      <img src="${c.img}" alt="${c.name} recipes" loading="lazy">
+      <div class="cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      <div class="cat-content">
+        <h3>${c.name}</h3>
+        <span>${c.count} recipes</span>
+      </div>
+    </article>
+  `).join('');
+  $$('#categoriesGrid .category-card').forEach(card => {
+    card.addEventListener('click', () => {
+      filterCat = card.dataset.cat;
+      $$('#filterChips .filter-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.filter === filterCat));
+      renderRecipes();
+      document.getElementById('recipes').scrollIntoView({behavior:'smooth'});
+    });
+  });
+}
+
+/* ---------- Stars ---------- */
+function starsHtml(r) {
+  const full = Math.floor(r);
+  const half = r - full >= 0.5;
+  return '★'.repeat(full) + (half ? '½' : '');
+}
+
+/* ---------- Recipe cards ---------- */
+function getFiltered() {
+  let list = [...RECIPES];
+  if (filterCat !== 'all') list = list.filter(r => r.cat === filterCat);
+  if (searchTerm) {
+    const q = searchTerm.toLowerCase();
+    list = list.filter(r =>
+      r.title.toLowerCase().includes(q) ||
+      r.catLabel.toLowerCase().includes(q) ||
+      r.desc.toLowerCase().includes(q)
+    );
+  }
+  switch (sortBy) {
+    case 'rating': list.sort((a,b) => b.rating - a.rating); break;
+    case 'time': list.sort((a,b) => (a.prep+a.cook) - (b.prep+b.cook)); break;
+    case 'name': list.sort((a,b) => a.title.localeCompare(b.title)); break;
+  }
+  return list;
+}
+
+function recipeCardHtml(r) {
+  const saved = savedRecipes.includes(r.id);
+  return `
+    <article class="recipe-card" data-id="${r.id}" tabindex="0">
+      <div class="recipe-img">
+        <span class="recipe-diff">${r.difficulty}</span>
+        <button class="save-btn ${saved?'active':''}" data-save="${r.id}" aria-label="Save recipe">
+          <svg viewBox="0 0 24 24" fill="${saved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <img src="${r.img}" alt="${r.title}" loading="lazy">
+      </div>
+      <div class="recipe-body">
+        <span class="recipe-cat">${r.catLabel}</span>
+        <h3 class="recipe-title">${r.title}</h3>
+        <p class="recipe-desc">${r.desc}</p>
+        <div class="recipe-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ${r.prep}m prep</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg> ${r.cook}m cook</span>
+        </div>
+        <div class="recipe-foot">
+          <div class="recipe-rating">${starsHtml(r.rating)} <span>(${r.reviews})</span></div>
+          <span class="view-btn">View Recipe →</span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderRecipes() {
+  const grid = $('#recipesGrid');
+  const list = getFiltered();
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="empty-state">No recipes match your search. Try another keyword.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(recipeCardHtml).join('');
+  attachHandlers(grid);
+}
+
+function attachHandlers(grid) {
+  grid.querySelectorAll('.recipe-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('[data-save]')) return;
+      openDetail(card.dataset.id);
+    });
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter') openDetail(card.dataset.id);
+    });
+  });
+  grid.querySelectorAll('[data-save]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      toggleSave(btn.dataset.save);
+    });
+  });
+}
+
+function toggleSave(id) {
+  const i = savedRecipes.indexOf(id);
+  if (i >= 0) { savedRecipes.splice(i, 1); showToast('Removed from saved'); }
+  else { savedRecipes.push(id); showToast('Recipe saved ♥'); }
+  save();
+  renderSavedBadge();
+  renderRecipes();
+  renderPopular();
+}
+function renderSavedBadge() {
+  const b = $('#savedBadge');
+  b.textContent = savedRecipes.length;
+  b.hidden = savedRecipes.length === 0;
+}
+$('#savedBtn').addEventListener('click', () => {
+  if (savedRecipes.length === 0) { showToast('No saved recipes yet'); return; }
+  filterCat = 'all';
+  $$('#filterChips .filter-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.filter === 'all'));
+  // Filter to only saved by temporarily swapping data — simpler: scroll to recipes and search
+  const savedItems = savedRecipes.map(id => RECIPES.find(r => r.id === id)).filter(Boolean);
+  showToast(`${savedRecipes.length} saved recipe${savedRecipes.length>1?'s':''}`);
+  $('#recipes').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------- Filters ---------- */
+$('#filterChips').addEventListener('click', e => {
+  const chip = e.target.closest('.filter-chip');
+  if (!chip) return;
+  $$('.filter-chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  filterCat = chip.dataset.filter;
+  renderRecipes();
+});
+$('#sortSelect').addEventListener('change', e => { sortBy = e.target.value; renderRecipes(); });
+let searchTimer;
+$('#searchInput').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { searchTerm = e.target.value.trim(); renderRecipes(); }, 180);
+});
+
+/* ---------- Nav search overlay ---------- */
+$('#searchBtn').addEventListener('click', () => {
+  $('#navSearch').classList.add('open');
+  setTimeout(() => $('#navSearchInput').focus(), 200);
+});
+$('#navSearchClose').addEventListener('click', () => $('#navSearch').classList.remove('open'));
+$('#navSearchInput').addEventListener('input', e => {
+  searchTerm = e.target.value.trim();
+  $('#searchInput').value = searchTerm;
+  renderRecipes();
+  if (searchTerm) $('#recipes').scrollIntoView({behavior:'smooth'});
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    $('#navSearch').classList.remove('open');
+    closeDetail();
+    closeMobile();
+  }
+});
+
+/* ---------- Popular ---------- */
+function renderPopular() {
+  const featured = RECIPES.find(r => r.id === 'r2');
+  const others = [RECIPES.find(r => r.id === 'r5'), RECIPES.find(r => r.id === 'r9'), RECIPES.find(r => r.id === 'r1')];
+  $('#popularGrid').innerHTML = `
+    <div class="popular-large" data-id="${featured.id}" tabindex="0">
+      <img src="${featured.img}" alt="${featured.title}" loading="lazy">
+      <div class="popular-large-content">
+        <span class="popular-tag">Most cooked</span>
+        <h3>${featured.title}</h3>
+        <p>${featured.desc}</p>
+        <div class="popular-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ${featured.prep+featured.cook} min</span>
+          <span>★ ${featured.rating}</span>
+        </div>
+      </div>
+    </div>
+    ${others.map(r => `
+      <div class="popular-small" data-id="${r.id}" tabindex="0">
+        <img src="${r.img}" alt="${r.title}" loading="lazy">
+        <div class="popular-small-info">
+          <span class="cat-lbl">${r.catLabel}</span>
+          <h4>${r.title}</h4>
+          <div class="popular-small-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ${r.prep+r.cook} min</span>
+            <span>★ ${r.rating}</span>
+          </div>
+        </div>
+      </div>
+    `).join('')}
+  `;
+  $$('#popularGrid [data-id]').forEach(el => {
+    el.addEventListener('click', () => openDetail(el.dataset.id));
+  });
+}
+
+/* ---------- Recipe Detail ---------- */
+let currentServings = 2;
+let originalServings = 2;
+
+function formatQty(n) {
+  if (Number.isInteger(n)) return n;
+  return parseFloat(n.toFixed(2));
+}
+
+function openDetail(id) {
+  const r = RECIPES.find(x => x.id === id);
+  if (!r) return;
+  currentServings = r.servings;
+  originalServings = r.servings;
+
+  $('#detailModal').innerHTML = `
+    <button class="detail-close" id="detailClose" aria-label="Close recipe">✕</button>
+    <div class="detail-hero">
+      <img src="${r.img}" alt="${r.title}">
+      <div class="detail-hero-content">
+        <span class="cat-lbl">${r.catLabel}</span>
+        <h1>${r.title}</h1>
+        <p>${r.desc}</p>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-meta">
+        <div><strong>${r.prep}m</strong><span>Prep time</span></div>
+        <div><strong>${r.cook}m</strong><span>Cook time</span></div>
+        <div><strong>${r.prep+r.cook}m</strong><span>Total time</span></div>
+        <div><strong>${r.difficulty}</strong><span>Difficulty</span></div>
+        <div><strong>${r.servings}</strong><span>Servings</span></div>
+      </div>
+      <div class="detail-cols">
+        <div>
+          <h3 class="detail-section-title">Ingredients</h3>
+          <div class="servings-ctrl">
+            <span>Servings:</span>
+            <button id="srvDown" aria-label="Decrease servings">−</button>
+            <strong id="srvNum">${currentServings}</strong>
+            <button id="srvUp" aria-label="Increase servings">+</button>
+          </div>
+          <div class="ingredient-list" id="ingredientList">
+            ${r.ingredients.map((ing, i) => `
+              <div class="ingredient-item" data-ing="${i}">
+                <div class="ingredient-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+                <span class="ingredient-name">${ing.name}</span>
+                <span class="ingredient-qty" data-base-qty="${ing.qty}">${formatQty(ing.qty)} ${ing.unit}</span>
+              </div>
+            `).join('')}
+          </div>
+          <h3 class="detail-section-title" style="margin-top:2rem">Nutrition <span style="font-size:.7rem;color:var(--stone);font-weight:400;font-family:var(--sans);text-transform:none;letter-spacing:0">per serving</span></h3>
+          <div class="nutrition-grid">
+            <div class="nutrition-item"><strong>${r.nutrition.cal}</strong><span>Calories</span></div>
+            <div class="nutrition-item"><strong>${r.nutrition.protein}g</strong><span>Protein</span></div>
+            <div class="nutrition-item"><strong>${r.nutrition.carbs}g</strong><span>Carbs</span></div>
+            <div class="nutrition-item"><strong>${r.nutrition.fat}g</strong><span>Fat</span></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="detail-section-title">Instructions</h3>
+          <div class="steps-list">
+            ${r.steps.map((s, i) => `
+              <div class="step-item">
+                <div class="step-num">${i+1}</div>
+                <div class="step-text">${s}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn btn-primary" id="printBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print Recipe
+        </button>
+        <button class="btn btn-outline" id="detailSaveBtn">
+          ${savedRecipes.includes(r.id) ? '♥ Saved' : '♡ Save Recipe'}
+        </button>
+      </div>
+    </div>
+  `;
+
+  $('#detailOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  // Close
+  $('#detailClose').addEventListener('click', closeDetail);
+  // Servings
+  $('#srvDown').addEventListener('click', () => {
+    if (currentServings > 1) { currentServings--; updateServings(); }
+  });
+  $('#srvUp').addEventListener('click', () => {
+    if (currentServings < 20) { currentServings++; updateServings(); }
+  });
+  // Ingredient checkboxes
+  $$('#ingredientList .ingredient-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('checked'));
+  });
+  // Print
+  $('#printBtn').addEventListener('click', () => {
+    window.print();
+  });
+  // Save
+  $('#detailSaveBtn').addEventListener('click', () => {
+    toggleSave(r.id);
+    const isSaved = savedRecipes.includes(r.id);
+    $('#detailSaveBtn').textContent = isSaved ? '♥ Saved' : '♡ Save Recipe';
+  });
+}
+
+function updateServings() {
+  $('#srvNum').textContent = currentServings;
+  const ratio = currentServings / originalServings;
+  $$('#ingredientList .ingredient-qty').forEach(el => {
+    const base = parseFloat(el.dataset.baseQty);
+    const scaled = formatQty(base * ratio);
+    const unit = el.textContent.replace(/^[\d\.\s]+/, '');
+    el.textContent = `${scaled} ${unit}`;
+  });
+}
+
+function closeDetail() {
+  $('#detailOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('#detailOverlay').addEventListener('click', e => { if (e.target.id === 'detailOverlay') closeDetail(); });
+
+/* ---------- Mobile Nav ---------- */
+$('#navToggle').addEventListener('click', () => {
+  $('#mobileDrawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+function closeMobile() {
+  $('#mobileDrawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('#mobileClose').addEventListener('click', closeMobile);
+$('#mobileBackdrop').addEventListener('click', closeMobile);
+$$('#mobileDrawer .mobile-links a').forEach(a => a.addEventListener('click', closeMobile));
+
+/* ---------- Sticky nav ---------- */
+const nav = $('#nav');
+const backTop = $('#backTop');
+let raf = false;
+window.addEventListener('scroll', () => {
+  if (raf) return;
+  raf = true;
+  requestAnimationFrame(() => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+    backTop.classList.toggle('visible', window.scrollY > 800);
+    raf = false;
+  });
+});
+backTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ---------- Reveal ---------- */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+$$('.reveal, .reveal-stagger').forEach(el => obs.observe(el));
+
+/* ---------- Newsletter ---------- */
+$('#nlForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = $('#nlEmail').value.trim();
+  const msg = $('#nlMsg');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msg.className = 'nl-msg error';
+    msg.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  msg.className = 'nl-msg success';
+  msg.textContent = '✓ Welcome to SAVORA. Fresh recipes incoming!';
+  $('#nlEmail').value = '';
+});
+
+/* ---------- Smooth scroll ---------- */
+$$('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = $(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+
+/* ---------- Init ---------- */
+renderCategories();
+renderRecipes();
+renderPopular();
+renderSavedBadge();
+</script>
+</body>
+</html>
